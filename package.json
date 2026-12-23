@@ -1,0 +1,23 @@
+{
+  "name": "pool-starvation-demo",
+  "version": "1.0.0",
+  "description": "One slow report endpoint fills a small database connection pool and starves every other endpoint. Reproduced, then fixed with separate pools, a queue limit, query timeouts, single-flight caching and load shedding. Measured before and after.",
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "seed": "tsx scripts/seed.ts",
+    "bench": "tsx scripts/bench.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
